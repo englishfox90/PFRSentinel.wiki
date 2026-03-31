@@ -8,9 +8,9 @@ The Settings tab contains application-level configuration that applies across al
 
 | Setting | Description |
 |---------|-------------|
-| Accent Color | Twelve colour presets displayed as swatches. The selected colour is applied to buttons, toggles, navigation highlights, and other UI accents throughout the application. The dark theme is always used. |
+| Accent Color | Six colour presets displayed as swatches. The selected colour is applied to buttons, toggles, navigation highlights, and other UI accents throughout the application. The dark theme is always used. |
 
-Available presets: Iris (default), Violet, Indigo, Blue, Peacock, Teal, Green, Lime, Yellow, Orange, Red, Rose.
+Available presets: Iris (default), Nebula, Aurora, Solar, Nova, Forest.
 
 ---
 

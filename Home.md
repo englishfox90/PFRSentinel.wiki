@@ -43,11 +43,11 @@ The interface is organised into eight tabs, accessible from the navigation rail 
 
 | Tab | Purpose |
 |-----|---------|
-| [Live Monitoring](Live-Monitoring) | Real-time image preview with processing time, capture metadata, and ML status |
-| [Capture Settings](Capture-Settings) | Select capture mode and configure camera/directory parameters |
-| [Output Settings](Output-Settings) | Configure file output, web server, Discord integration, and storage cleanup |
+| [Live Monitoring](Live-Monitoring) | Real-time image preview, capture metadata, and ML status |
+| [Capture](Capture-Settings) | Select capture mode and configure camera/directory parameters |
+| [Output](Output-Settings) | Configure file output, web server, Discord integration, and storage cleanup |
 | [Image Processing](Image-Processing) | Resize, brightness, saturation, auto-stretch (MTF), ML models, and data contribution |
-| [Overlay Settings](Overlay-Settings) | Create and edit text, image, and compass overlays with live preview |
+| [Overlays](Overlay-Settings) | Create and edit text, image, and compass overlays with live preview |
 | [Timelapse](Timelapse) | Daily timelapse video recording with ffmpeg (camera mode only) |
 | [Logs](Logs) | Application log viewer with level filtering and search |
 | [Settings](Settings) | Theme, system tray, weather API, analytics, and update checking |

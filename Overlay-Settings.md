@@ -40,7 +40,7 @@ The preview updates in real time as editor settings are changed. Tokens in text 
 | Setting | Range | Default | Description |
 |---------|-------|---------|-------------|
 | Name | Up to 30 characters | — | Display name shown in the overlay list. |
-| Anchor Position | 9 options | — | Determines which corner or edge the overlay is positioned relative to: Top-Left, Top-Center, Top-Right, Center (text only), Bottom-Left, Bottom-Center, Bottom-Right. |
+| Anchor Position | 6 options | — | Determines which corner or edge the overlay is positioned relative to: Top-Left, Top-Center, Top-Right, Bottom-Left, Bottom-Center, Bottom-Right. |
 | Offset X | 0–500 px | 15 | Horizontal offset from the anchor position. |
 | Offset Y | 0–500 px | 15 | Vertical offset from the anchor position. |
 
@@ -80,7 +80,7 @@ A dropdown lists all available tokens organised by category. Selecting a token a
 | `{TEMPERATURE}` | Sensor temperature |
 | `{TEMP_C}` | Temperature in Celsius |
 | `{TEMP_F}` | Temperature in Fahrenheit |
-| `{RESOLUTION}` | Image resolution |
+| `{RES}` | Image resolution |
 | `{SESSION}` | Session identifier |
 | `{DATETIME}` | Capture date and time |
 | `{FILENAME}` | Source filename |
@@ -130,7 +130,7 @@ A dropdown lists all available tokens organised by category. Selecting a token a
 | Token | Description |
 |-------|-------------|
 | `{STAR_COUNT}` | Number of detected stars |
-| `{FWHM}` | Full width at half maximum (seeing metric) |
+| `{FWHM}` | Full width at half maximum (pixels) |
 | `{SEEING}` | Seeing quality |
 
 ---
@@ -142,8 +142,8 @@ Image overlays composite an external image file (PNG, JPG, etc.) onto each frame
 | Setting | Range | Default | Description |
 |---------|-------|---------|-------------|
 | Image Path | — | — | Path to the overlay image file. Selected via a file picker. |
-| Scale | 10–200% | 100% | Resize the overlay image as a percentage of its original dimensions. Aspect ratio is preserved. |
-| Opacity | 0–100% | 100% | Transparency of the overlay. 0% is fully transparent, 100% is fully opaque. |
+| Width | 10–2000 px | 100 | Width of the overlay image in pixels. |
+| Height | 10–2000 px | 100 | Height of the overlay image in pixels. |
 
 ---
 
@@ -153,7 +153,7 @@ Compass overlays render an 8-point compass rose with cardinal direction labels (
 
 | Setting | Range | Default | Description |
 |---------|-------|---------|-------------|
-| Rotation | -180 to 180 degrees | 0 | Rotates the compass rose. Use this to align the compass with true north for your camera orientation. |
+| Rotation | 0–359 degrees | 0 | Rotates the compass rose. Use this to align the compass with true north for your camera orientation. |
 | Size | 40–200 | 80 | Diameter of the compass rose in pixels. |
 
 ---

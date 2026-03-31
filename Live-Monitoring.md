@@ -23,13 +23,11 @@ The top bar is visible across all tabs and provides at-a-glance session status:
 
 The main area displays the most recently captured and processed image, scaled to fill the available space while maintaining aspect ratio. All configured overlays are visible on the image as they appear in the final output.
 
-### Processing Time
-
-The top-right corner of the preview card shows the processing time for the current frame (e.g. "297ms"). This measures the total time from raw frame to finished output, including resize, stretch, overlay compositing, and output delivery.
-
 ### Progress Bar
 
-A thin progress bar appears below the "Preview" header during capture. This indicates exposure progress for long-exposure frames.
+A thin progress bar appears below the "Preview" header during capture. This indicates exposure progress for long-exposure frames. A countdown timer in the top-right of the preview header shows remaining exposure time for long exposures.
+
+Processing time (e.g. "297ms") is shown in the performance status bar at the bottom of the window (see [Status Bar](#status-bar) below).
 
 ---
 
@@ -61,11 +59,17 @@ Values are colour-coded:
 
 ## Status Bar
 
-A footer bar at the bottom of the window shows disk space available in the configured output directory:
+A footer bar at the bottom of the window shows performance metrics, updated every 5 seconds:
 
 ```
-Disk: 280.9 GB free
+Proc: 0.30s  |  Mem: 245 MB  |  Disk: 280.9 GB free
 ```
+
+| Metric | Description |
+|--------|-------------|
+| Proc | Processing time for the most recent frame |
+| Mem | Current application memory usage |
+| Disk | Free space in the configured output directory |
 
 ---
 

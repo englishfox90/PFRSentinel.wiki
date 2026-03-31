@@ -16,7 +16,7 @@ Three tokens are available for use in filename patterns:
 | `{session}` | Parent folder or capture session name | observation_20260330 |
 | `{timestamp}` | Current date and time | 20260330_224530 |
 
-Tokens are case-insensitive: `{TIMESTAMP}`, `{Timestamp}`, and `{timestamp}` all work.
+Tokens are lowercase only: use `{filename}`, `{session}`, and `{timestamp}` exactly as shown.
 
 The timestamp format is fixed as `YYYYMMDD_HHMMSS` (no spaces or colons, safe for all filesystems).
 

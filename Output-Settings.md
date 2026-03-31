@@ -55,7 +55,7 @@ Posts images and status updates to a Discord channel via webhook.
 |---------|---------|-------------|
 | Enable Periodic Updates | Off | Post a status update at regular intervals. |
 | Interval | 60 min | Time between updates (30–1440 minutes). A random offset of up to 5 minutes is applied each cycle to avoid exact scheduling. |
-| Include Latest Image | Off | Attach the most recent processed image to periodic update posts. |
+| Include Latest Image | On | Attach the most recent processed image to periodic update posts. |
 
 ### Appearance
 

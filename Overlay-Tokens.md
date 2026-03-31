@@ -25,7 +25,7 @@ These tokens are populated from camera metadata (ZWO Camera mode) or sidecar fil
 | `{TEMPERATURE}` | Sensor temperature | 22.5 |
 | `{TEMP_C}` | Temperature in Celsius | 22.5°C |
 | `{TEMP_F}` | Temperature in Fahrenheit | 72.5°F |
-| `{RESOLUTION}` | Image dimensions | 3840x2160 |
+| `{RES}` | Image dimensions | 3840x2160 |
 | `{SESSION}` | Session identifier | Session_001 |
 | `{DATETIME}` | Capture date and time | 2026-03-30 21:45:12 |
 | `{FILENAME}` | Source filename | frame_00142.fits |
@@ -113,7 +113,7 @@ These tokens come from the star detection analysis, which runs independently of 
 | Token | Description | Example |
 |-------|-------------|---------|
 | `{STAR_COUNT}` | Number of detected stars | 847 |
-| `{FWHM}` | Full width at half maximum (arcseconds) | 3.2 |
+| `{FWHM}` | Full width at half maximum (pixels) | 3.2 |
 | `{SEEING}` | Seeing quality assessment | Good |
 
 ---

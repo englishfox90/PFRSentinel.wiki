@@ -33,7 +33,7 @@ ZWO Camera mode captures directly from a connected ZWO ASI camera using the ASI 
 
 | Setting | Range | Default | Description |
 |---------|-------|---------|-------------|
-| Exposure | 0.001–3600 s | 1.0 s | Exposure duration per frame. Displayed with 3 decimal places. |
+| Exposure | 0.001–3600 s | 0.1 s | Exposure duration per frame. Displayed with 3 decimal places. |
 | Gain | 0–600 | 100 | Camera gain (sensitivity). |
 | Interval | 0.1–3600 s | 5.0 s | Time between consecutive frames. |
 
