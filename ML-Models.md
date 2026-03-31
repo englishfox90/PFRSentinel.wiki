@@ -129,27 +129,27 @@ Model initialisation is lazy — the first frame after enabling ML may not have 
 
 ## Training Data
 
-The models were trained on pier camera images collected under a range of conditions:
+The models were trained on a dataset of 11,494 files collected from the pier camera and all-sky camera across a range of conditions.
 
-| Category | Target Samples |
-|----------|---------------|
-| Roof open (night) | 150 |
-| Roof closed (night) | 100 |
-| Roof open (day) | 50 |
-| Roof closed (day) | 50 |
-| Twilight | 50 |
-| Clear sky | 100 |
-| Cloudy sky | 75 |
-| Moon visible | 75 |
-| High star density | 50 |
+### Dataset Breakdown
 
-Ground truth labels came from:
+| Category | Images (JPG) | Calibration frames (FITS) | Calibration metadata (JSON) |
+|----------|:---:|:---:|:---:|
+| Roof Open | 93 | 189 | 94 |
+| Roof Closed | 616 | 1,251 | 626 |
+| Sky conditions (all-sky, root-level) | 1,955 | 4,352 | 2,318 |
+| **Total** | **2,664** | **5,792** | **3,038** |
+
+The "Roof Closed Lights On" category exists as a labelling folder but has not yet been populated.
+
+### Ground Truth Sources
+
 - NINA API for roof state (open/closed)
 - OpenWeatherMap API for cloud cover and conditions
 - All-sky camera for independent visual verification
 - Manual labelling for edge cases
 
-The sky classifier was trained on both pier camera and all-sky camera images for a larger dataset, but validated exclusively on pier camera images to ensure real-world accuracy.
+The sky classifier was trained on both pier camera and all-sky camera images (the 8,625 root-level files) for a larger and more diverse dataset, but validated exclusively on pier camera images to ensure real-world accuracy on the target hardware.
 
 ---
 
