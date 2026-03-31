@@ -43,7 +43,7 @@ The interface is organised into eight tabs, accessible from the navigation rail 
 
 | Tab | Purpose |
 |-----|---------|
-| [Live Monitoring](Live-Monitoring) | Real-time image preview, RGB histogram, capture metadata, and activity log |
+| [Live Monitoring](Live-Monitoring) | Real-time image preview with processing time, capture metadata, and ML status |
 | [Capture Settings](Capture-Settings) | Select capture mode and configure camera/directory parameters |
 | [Output Settings](Output-Settings) | Configure file output, web server, Discord integration, and storage cleanup |
 | [Image Processing](Image-Processing) | Resize, brightness, saturation, auto-stretch (MTF), ML models, and data contribution |
@@ -60,7 +60,7 @@ The top bar displays camera status, a start/stop capture button, and session ind
 
 - **[Auto-stretch (MTF)](Auto-Stretch)**: Midtone transfer function with configurable target median, shadow handling, dark scene colour correction, and SCNR green removal
 - **[Auto-exposure](Auto-Exposure)**: Two-phase algorithm with calibration, interpolation, and clipping prevention for hands-off brightness control
-- **ML scene classification**: ONNX models for roof open/closed detection and sky condition analysis, with results available as overlay tokens
+- **[ML scene classification](ML-Models)**: ONNX models for roof open/closed detection and sky condition analysis, with results available as overlay tokens
 - **[Overlay token system](Overlay-Tokens)**: 40+ tokens for camera metadata, image statistics, weather data, ML predictions, and star detection metrics
 - **Scheduled capture**: Time-based capture windows with support for overnight spans
 - **[Weather integration](Weather-Setup)**: OpenWeatherMap data cached at 10-minute intervals, surfaced in overlays and Discord embeds

@@ -17,7 +17,9 @@
 
 - [Auto Stretch (MTF)](Auto-Stretch)
 - [Auto Exposure](Auto-Exposure)
+- [Output Filenames](Output-Filenames)
 - [Overlay Tokens](Overlay-Tokens)
+- [ML Models](ML-Models)
 - [Discord Integration](Discord-Integration)
 - [Web Server API](Web-Server)
 - [Weather Setup](Weather-Setup)

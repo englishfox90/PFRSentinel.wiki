@@ -1,62 +1,79 @@
 # Live Monitoring
 
-The Live Monitoring panel is the primary operational view. It occupies the left side of the window and remains visible regardless of which tab is selected on the right. When the Live Monitoring tab is active in the navigation rail, the right-side inspector is hidden to give the preview maximum space.
+The Live Monitoring tab is the primary operational view. It displays the latest processed image at full size with capture metadata below, giving a clear picture of what the camera is seeing and how the system is performing.
+
+---
+
+## App Bar
+
+The top bar is visible across all tabs and provides at-a-glance session status:
+
+| Element | Description |
+|---------|-------------|
+| Connection status | Colour-coded chip: green "Connected" when camera is active |
+| Output indicators | Chips showing active outputs: "Web On", "Discord On", etc. |
+| Session date | Current session date (e.g. 2026-03-30) |
+| Image count | Running total of frames captured this session, highlighted in accent colour |
+| Notifications | Bell icon with badge count for alerts |
+| Start/Stop | Primary action button to begin or end capture |
 
 ---
 
 ## Preview
 
-The main preview area displays the most recently captured and processed image, scaled to fit the available space while maintaining aspect ratio. Before the first capture, a placeholder message is shown.
+The main area displays the most recently captured and processed image, scaled to fill the available space while maintaining aspect ratio. All configured overlays are visible on the image as they appear in the final output.
 
-During long exposures, a progress bar and countdown timer appear below the preview. The timer displays remaining time in an appropriate unit (e.g. "45.3s", "2.1m", "850ms").
+### Processing Time
 
----
+The top-right corner of the preview card shows the processing time for the current frame (e.g. "297ms"). This measures the total time from raw frame to finished output, including resize, stretch, overlay compositing, and output delivery.
 
-## RGB Histogram
+### Progress Bar
 
-Below the preview, an RGB histogram shows the tonal distribution of the current frame across all three colour channels (red, green, blue). The histogram uses smooth cubic Bezier interpolation and normalises to 90% of the peak value for consistent scaling.
-
-When auto-exposure is active, two reference lines appear on the histogram:
-
-| Marker | Colour | Meaning |
-|--------|--------|---------|
-| Target brightness | Yellow dashed | The brightness level the auto-exposure algorithm is targeting (e.g. "Target: 100") |
-| Clipping threshold | Red dashed | Fixed at pixel value 245 — highlights approaching sensor saturation |
+A thin progress bar appears below the "Preview" header during capture. This indicates exposure progress for long-exposure frames.
 
 ---
 
 ## Metadata
 
-A 2x2 grid below the histogram displays key information about the current frame:
+Below the preview image, a metadata section displays key information about the current frame in a two-column layout:
 
-| Field | Description |
-|-------|-------------|
-| Filename | Name of the source file or camera frame identifier |
-| Timestamp | Date and time of capture |
-| Exposure | Formatted duration (e.g. "20s", "0.5s", "125ms") |
-| Gain | Camera gain value |
+| Field | Description | Example |
+|-------|-------------|---------|
+| File | Output filename | capture_222147.jpg |
+| Time | Capture time (HH:MM:SS) | 22:21:47 |
+| Exp | Exposure duration | 7.91s |
+| Gain | Camera gain value | 180 |
 
-When ML models are enabled, a third row appears:
+### ML Status
 
-| Field | Description |
-|-------|-------------|
-| Roof status | Open or Closed, with confidence percentage. Colour-coded: green for Open, red for Closed |
-| Sky condition | Clear, Cloudy, or Poor. Colour-coded: green, yellow, or red |
+When ML models are enabled, two additional rows appear below the camera metadata:
+
+| Field | Description | Example |
+|-------|-------------|---------|
+| Roof | Roof classifier result with confidence | Open (100%) |
+| Sky | Sky condition with confidence | Mostly Clear (82%) |
+
+Values are colour-coded:
+- **Roof**: green for Open, red for Closed
+- **Sky**: green for Clear/Mostly Clear, yellow for Cloudy, red for Poor
 
 ---
 
-## Activity Log
+## Status Bar
 
-A scrollable log at the bottom of the panel shows capture events, processing status messages, and errors in real time. Messages are displayed in a monospace font and the view auto-scrolls to the most recent entry. The log retains up to 100 lines, trimming the oldest messages as new ones arrive.
+A footer bar at the bottom of the window shows disk space available in the configured output directory:
+
+```
+Disk: 280.9 GB free
+```
 
 ---
 
-## Performance Status Bar
+## Navigation Rail
 
-A footer bar updates every 5 seconds with three metrics:
+The left-side navigation rail lists all application tabs with icons. The currently selected tab is highlighted with the accent colour. Badges appear on tabs when relevant:
 
-| Metric | Format | Description |
-|--------|--------|-------------|
-| Memory | "Mem: XXX MB" | Current application memory usage |
-| Disk | "Disk: X.X GB free" | Free space in the configured output directory |
-| Processing | "Proc: X.XXs" | Time taken to process the most recent frame |
+- **Timelapse**: blue dot when recording is active
+- **Settings**: badge when an update is available
+
+The navigation rail includes: Live Monitoring, Capture, Output, Image Processing, Overlays, Timelapse, Logs, and Settings.
