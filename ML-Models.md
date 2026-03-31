@@ -129,27 +129,64 @@ Model initialisation is lazy — the first frame after enabling ML may not have 
 
 ## Training Data
 
-The models were trained on a dataset of 11,494 files collected from the pier camera and all-sky camera across a range of conditions.
+The models were trained on a dataset of 11,494 files (2,664 JPG images, 5,792 FITS calibration frames, 3,038 JSON metadata files) collected from the pier camera and all-sky camera. Of the 3,038 calibration files, 1,948 have been manually labelled.
 
-### Dataset Breakdown
+### Label Breakdown
 
-| Category | Images (JPG) | Calibration frames (FITS) | Calibration metadata (JSON) |
-|----------|:---:|:---:|:---:|
-| Roof Open | 93 | 189 | 94 |
-| Roof Closed | 616 | 1,251 | 626 |
-| Sky conditions (all-sky, root-level) | 1,955 | 4,352 | 2,318 |
-| **Total** | **2,664** | **5,792** | **3,038** |
+**Roof Status** (1,948 labelled samples):
 
-The "Roof Closed Lights On" category exists as a labelling folder but has not yet been populated.
+| Label | Count |
+|-------|------:|
+| Closed | 1,092 |
+| Open | 856 |
+
+**Sky Condition** (1,948 labelled samples):
+
+| Condition | Count |
+|-----------|------:|
+| Clear | 1,128 |
+| Partly Cloudy | 288 |
+| Mostly Clear | 243 |
+| Mostly Cloudy | 101 |
+| Unknown | 97 |
+| Overcast | 91 |
+
+**Stars Visible** (1,948 labelled samples):
+
+| Label | Count |
+|-------|------:|
+| Visible | 988 |
+| Not visible | 960 |
+
+**Moon Visible** (1,948 labelled samples):
+
+| Label | Count |
+|-------|------:|
+| Not visible | 1,532 |
+| Visible | 416 |
+
+**Time Period** (1,948 labelled samples):
+
+| Period | Count |
+|--------|------:|
+| Night | 1,343 |
+| Morning | 263 |
+| Evening | 136 |
+| Afternoon | 126 |
+| Dawn | 56 |
+| Dusk | 24 |
 
 ### Ground Truth Sources
 
-- NINA API for roof state (open/closed)
-- OpenWeatherMap API for cloud cover and conditions
-- All-sky camera for independent visual verification
-- Manual labelling for edge cases
+Each calibration JSON records labels alongside automated metadata from multiple sources:
 
-The sky classifier was trained on both pier camera and all-sky camera images (the 8,625 root-level files) for a larger and more diverse dataset, but validated exclusively on pier camera images to ensure real-world accuracy on the target hardware.
+- NINA API for roof state (open/closed)
+- OpenWeatherMap API for cloud cover, humidity, pressure, and conditions
+- All-sky camera snapshots for independent visual verification
+- Moon phase and position (calculated via astral)
+- Manual labelling for sky condition, star visibility, star density, and moon visibility
+
+The sky classifier was trained on both pier camera and all-sky camera images for a larger and more diverse dataset, but validated exclusively on pier camera images to ensure real-world accuracy on the target hardware.
 
 ---
 
