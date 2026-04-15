@@ -39,7 +39,7 @@ All outputs can run simultaneously, and the pipeline runs unattended for days at
 
 ## Application Layout
 
-The interface is organised into eight tabs, accessible from the navigation rail on the left edge of the window:
+The interface is organised into ten tabs, accessible from the navigation rail on the left edge of the window:
 
 | Tab | Purpose |
 |-----|---------|
@@ -48,7 +48,9 @@ The interface is organised into eight tabs, accessible from the navigation rail 
 | [Output](Output-Settings) | Configure file output, web server, Discord integration, and storage cleanup |
 | [Image Processing](Image-Processing) | Resize, brightness, saturation, auto-stretch (MTF), ML models, and data contribution |
 | [Overlays](Overlay-Settings) | Create and edit text, image, and compass overlays with live preview |
+| [All-Sky](All-Sky-Overlay) | Astronomical overlay with constellation lines, deep-sky objects, planets, and auto-calibration |
 | [Timelapse](Timelapse) | Daily timelapse video recording with ffmpeg (camera mode only) |
+| [Meteor Detection](Meteor-Detection) | Automatic meteor trail detection with logging, thumbnails, and exclusion zones |
 | [Logs](Logs) | Application log viewer with level filtering and search |
 | [Settings](Settings) | Theme, system tray, weather API, analytics, and update checking |
 
@@ -65,6 +67,8 @@ The top bar displays camera status, a start/stop capture button, and session ind
 - **Scheduled capture**: Time-based capture windows with support for overnight spans
 - **[Weather integration](Weather-Setup)**: OpenWeatherMap data cached at 10-minute intervals, surfaced in overlays and Discord embeds
 - **[Discord integration](Discord-Integration)**: Periodic image posts, event notifications, and timelapse video uploads via webhook
+- **[All-sky overlay](All-Sky-Overlay)**: Real-time constellation lines, Messier/NGC labels, and planet positions projected onto fisheye frames with automatic lens calibration
+- **[Meteor detection](Meteor-Detection)**: Automatic meteor trail detection using frame differencing, with thumbnails, JSONL logging, and user-trainable exclusion zones
 - **Timelapse recording**: Daily H.264 video via ffmpeg with sunset/sunrise, fixed time, always-on, or roof-open window modes
 - **[Web server](Web-Server)**: HTTP endpoints for the latest image and session metadata, with ETag caching and CORS support
 - **ASCOM integration**: ML roof status can be written to a file monitored by NINA's GenericFile safety monitor

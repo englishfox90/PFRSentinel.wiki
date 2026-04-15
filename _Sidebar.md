@@ -9,7 +9,9 @@
 - [Output Settings](Output-Settings)
 - [Image Processing](Image-Processing)
 - [Overlay Settings](Overlay-Settings)
+- [All-Sky Overlay](All-Sky-Overlay)
 - [Timelapse](Timelapse)
+- [Meteor Detection](Meteor-Detection)
 - [Logs](Logs)
 - [Settings](Settings)
 
