@@ -70,6 +70,7 @@ The top bar displays camera status, a start/stop capture button, and session ind
 - **[All-sky overlay](All-Sky-Overlay)**: Real-time constellation lines, Messier/NGC labels, and planet positions projected onto fisheye frames with automatic lens calibration
 - **[Meteor detection](Meteor-Detection)**: Automatic meteor trail detection using frame differencing, with thumbnails, JSONL logging, and user-trainable exclusion zones
 - **Timelapse recording**: Daily H.264 video via ffmpeg with sunset/sunrise, fixed time, always-on, or roof-open window modes
+- **[YouTube uploads](YouTube-Uploads)**: One-click upload of completed timelapse videos to a YouTube channel via the YouTube Data API
 - **[Web server](Web-Server)**: HTTP endpoints for the latest image and session metadata, with ETag caching and CORS support
 - **ASCOM integration**: ML roof status can be written to a file monitored by NINA's GenericFile safety monitor
 - **Per-camera profiles**: Exposure, gain, white balance, and other settings stored independently for each connected camera

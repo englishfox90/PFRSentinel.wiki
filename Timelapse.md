@@ -74,6 +74,8 @@ A convenience tool for estimating the relationship between session length and ou
 
 Completed timelapse videos are saved to the configured output directory with a timestamped filename. If Discord posting of timelapse videos is enabled in Output Settings, the video is uploaded to the webhook (up to 8 MB file size limit).
 
+Completed videos can also be uploaded to YouTube. See [YouTube Uploads](YouTube-Uploads) for setup.
+
 ---
 
 ## Notes

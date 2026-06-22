@@ -22,6 +22,7 @@
 - [Output Filenames](Output-Filenames)
 - [Overlay Tokens](Overlay-Tokens)
 - [ML Models](ML-Models)
+- [YouTube Uploads](YouTube-Uploads)
 - [Discord Integration](Discord-Integration)
 - [Web Server API](Web-Server)
 - [Weather Setup](Weather-Setup)
