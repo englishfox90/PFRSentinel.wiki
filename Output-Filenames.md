@@ -1,100 +1,49 @@
 # Output Filenames
 
-PFR Sentinel uses a configurable filename pattern for saving processed images. The pattern supports token substitution, allowing filenames to include dynamic values like the session name, original filename, or a timestamp.
-
-The filename pattern is configured in the [Output Settings](Output-Settings) tab under the **Filename** field.
+The **Filename** field in the **File Output** card on the [Output Settings](Output-Settings) tab sets the name of each saved image. By default it's `latestImage`, so every capture overwrites the same file. That suits web dashboards and other software that always reads the newest image. To build an archive of every frame instead, put one or more tokens in the name. PFR Sentinel replaces them with real values each time it saves.
 
 ---
 
 ## Tokens
 
-Three tokens are available for use in filename patterns:
+| Token | Replaced with | Example |
+|-------|---------------|---------|
+| `{filename}` | Name of the captured frame, without its extension. In ZWO camera mode this is `capture_` followed by the capture date and time. | `capture_20260330_224530` |
+| `{session}` | Today's date on this PC when the image is saved (`YYYY-MM-DD`). | `2026-03-30` |
+| `{timestamp}` | Date and time on this PC when the image is saved (`YYYYMMDD_HHMMSS`). | `20260330_224530` |
 
-| Token | Description | Example Value |
-|-------|-------------|---------------|
-| `{filename}` | Original input filename (without extension) | capture_001 |
-| `{session}` | Parent folder or capture session name | observation_20260330 |
-| `{timestamp}` | Current date and time | 20260330_224530 |
-
-Tokens are lowercase only: use `{filename}`, `{session}`, and `{timestamp}` exactly as shown.
-
-The timestamp format is fixed as `YYYYMMDD_HHMMSS` (no spaces or colons, safe for all filesystems).
+- Tokens must be lowercase and typed exactly as shown. Any other text in braces stays in the filename as written.
+- You can mix tokens with your own text, underscores and hyphens.
+- `{timestamp}` has no spaces or colons, so it's safe in any Windows filename.
 
 ---
 
-## How It Works
+## Extension
 
-1. The configured pattern is read from the **Filename** field
-2. Any tokens in the pattern are replaced with their current values
-3. The file extension is appended based on the selected output format (JPG or PNG)
-4. The file is written to the configured output directory
+Don't type an extension in the **Filename** field. PFR Sentinel always adds one to match the **Format** setting: `.jpg` for jpg and `.png` for png. If you type `latestImage.jpg`, the file is saved as `latestImage.jpg.jpg`.
 
-If a token references metadata that is not available (e.g. `{filename}` when using ZWO Camera mode with no source file), the token falls back to a default value:
-
-| Token | Fallback |
-|-------|----------|
-| `{filename}` | image |
-| `{session}` | unknown |
-| `{timestamp}` | (always available) |
-
----
-
-## Extension Handling
-
-The output format determines the file extension:
-
-| Format | Extension |
-|--------|-----------|
-| JPG | .jpg |
-| PNG | .png |
-| BMP | .bmp |
-| TIFF | .tiff |
-
-If the pattern already includes a recognised extension, it is not duplicated.
+**JPG Quality** (1–100, default 100) only matters when **Format** is jpg.
 
 ---
 
 ## Examples
 
-### Static filename (default)
-
-**Pattern:** `latestImage`
-**Result:** `latestImage.jpg`
-
-Each frame overwrites the same file. This is the default behaviour and is useful when only the most recent image matters (e.g. for the web server).
-
-### Timestamped files
-
-**Pattern:** `{timestamp}`
-**Result:** `20260330_224530.jpg`
-
-Each frame gets a unique filename. Files accumulate in the output directory.
-
-### Session and timestamp
-
-**Pattern:** `{session}_{timestamp}`
-**Result:** `observation_20260330_20260330_224530.jpg`
-
-Useful for identifying which session produced each image.
-
-### Original filename preserved
-
-**Pattern:** `{filename}_processed`
-**Result:** `capture_001_processed.jpg`
-
-Available in Directory Watch mode where the original filename is known from the source file.
-
-### Plain text (no tokens)
-
-**Pattern:** `allsky_latest`
-**Result:** `allsky_latest.jpg`
-
-A fixed name with no dynamic substitution. Like the default, each frame overwrites the previous one.
+| Filename field | Saved as | Behaviour |
+|----------------|----------|-----------|
+| `latestImage` | `latestImage.jpg` | The default. Overwritten on every capture. |
+| `allsky_latest` | `allsky_latest.jpg` | Fixed name. Overwritten on every capture. |
+| `{timestamp}` | `20260330_224530.jpg` | A new file for every capture. |
+| `{session}_{timestamp}` | `2026-03-30_20260330_224530.jpg` | A new file for every capture, grouped by date when sorted. |
+| `{filename}_processed` | `capture_20260330_224530_processed.jpg` | A new file for every capture. |
+| `pfr_{session}` | `pfr_2026-03-30.jpg` | One file per day. Overwritten on every capture that day. |
 
 ---
 
-## Notes
+## Things to Know
 
-- Files are written atomically (to a temporary file first, then renamed) to prevent other software from reading a partially written image.
-- When using a static filename pattern without `{timestamp}`, each capture overwrites the previous file. Enable storage cleanup if using timestamped patterns to prevent the output directory from growing indefinitely.
-- JPG quality (1–100, default 85) is configurable in the Output Settings tab and only applies when the format is set to JPG.
+- **`{session}` changes at midnight.** A night that runs past midnight gets two `{session}` values. Use `{timestamp}` when you need names that keep sorting correctly across midnight.
+- **Unique filenames fill the disk.** Every capture adds a file when the name includes `{timestamp}` or `{filename}`. **Storage Cleanup** doesn't currently delete these files (see [Output Settings](Output-Settings#storage-cleanup)), so plan to clear old images some other way.
+- **Only use characters Windows allows in filenames.** Leave out `\ / : * ? " < > |`. Saving fails if the name can't be used as a file.
+- **Other programs can catch a file mid-write.** In ZWO camera mode the image is written straight to its final name. If another program polls a fixed filename, it can occasionally catch a half-written file. The [Web Server](Web-Server)'s `/latest` endpoint always serves a complete image.
+- **Directory Watch mode ignores this field.** It names each output `<folder>_<original name>`: the name of the folder holding the source image, an underscore, then the source file's name without its extension, with the extension from **Format**. Each output is designed to be written to a temporary file first and then renamed, so that other programs don't see a partial image.
+- **Headless mode** replaces `{session}` and `{timestamp}` in the same way, but not `{filename}`.

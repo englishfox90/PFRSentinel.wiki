@@ -1,113 +1,119 @@
 # Auto Exposure
 
-The auto-exposure system adjusts camera exposure duration to maintain a target brightness level. It operates in two phases: an initial calibration when capture starts, followed by ongoing frame-by-frame adjustments during the session.
+Auto Exposure adjusts the camera's exposure time to hold a target brightness as the sky changes through the night. It has three parts: a quick calibration when capture starts, small adjustments on every frame after that, and a fresh calibration if the scene changes suddenly.
 
-Auto-exposure only applies in ZWO Camera capture mode. Gain is set during calibration and remains fixed for the duration of the session.
-
----
-
-## Phase 1: Calibration
-
-When capture starts with auto-exposure enabled, a calibration loop runs before normal image processing begins. The loop takes up to 15 attempts to converge on the target brightness.
-
-### Each Calibration Step
-
-1. A frame is captured at the current exposure setting
-2. The raw sensor data is read and converted to a numpy array
-3. If the camera is in RAW16 mode, values are scaled to 8-bit range (divided by 256)
-4. Brightness is measured using the configured algorithm (see below)
-5. The exposure/brightness pair is recorded in a history table
-6. A new exposure is calculated and the loop repeats
-
-### Brightness Measurement
-
-Three algorithms are available for measuring frame brightness:
-
-| Algorithm | Method | Best For |
-|-----------|--------|----------|
-| Mean | Average of all pixel values | General use, but sensitive to outliers |
-| Median | Middle value of all pixels | More robust to hot pixels and bright stars |
-| Percentile (default) | 75th percentile of pixel values | Most robust — ignores both hot pixels and large dark regions |
-
-The percentile algorithm (default, 75th percentile) is preferred for astrophotography because it is least affected by the bimodal brightness distribution typical of star field images (mostly dark sky with scattered bright stars).
-
-### Exposure Calculation
-
-The algorithm uses two strategies to determine the next exposure:
-
-**Direct scaling** — If no prior history is available, the new exposure is estimated proportionally:
-
-```
-new_exposure = current_exposure * (target_brightness / actual_brightness)
-```
-
-**Interpolation** — If multiple exposure/brightness pairs have been recorded, the algorithm interpolates between known data points to calculate the exact exposure needed for the target brightness. This converges faster than direct scaling because it accounts for the camera's non-linear response.
-
-Exposure changes are step-limited using exponential stepping to prevent large overshoots, particularly when transitioning from very dark to very bright scenes.
-
-### Stall Detection
-
-If brightness changes by less than 0.5 between consecutive frames, the calibration loop exits early. This prevents infinite looping on uniform scenes (e.g. a closed dome or lens cap) where no exposure adjustment will produce the target brightness.
-
-### Exposure Limits
-
-The calculated exposure is clamped to the **Max Exposure** setting. If the algorithm determines that the required exposure exceeds this limit, calibration stops and the image will be underexposed. There is no automatic gain increase to compensate — gain remains at the configured value.
+Auto Exposure only works in **ZWO Camera** capture mode, and it only changes exposure time. Gain always stays at the value you set on the [Capture Settings](Capture-Settings) tab. Auto Exposure is on by default for new installs.
 
 ---
 
-## Phase 2: Ongoing Adjustment
+## Settings
 
-After calibration completes, the system establishes a baseline brightness from the calibrated frame. During normal capture, each frame's brightness is compared against this baseline.
-
-If the measured brightness drifts from the baseline, the exposure is adjusted using the same proportional scaling as the calibration phase. Adjustments are conservative to avoid oscillation between frames.
-
-### Scene Change Detection
-
-If brightness changes by more than 20% between consecutive frames, the system treats this as a scene change (e.g. clouds rolling in, dome rotation, sunrise). This may trigger a faster adjustment response rather than the gradual convergence used for slow drift.
-
----
-
-## Clipping Prevention
-
-When **Clipping Prevention** is enabled, the system monitors the proportion of pixels near the sensor maximum (above the **Clipping Threshold**, default 245 out of 255).
-
-If significant clipping is detected, the exposure is reduced even if the overall brightness is below target. This prevents highlight blowout on bright stars and the moon.
-
-The clipping threshold is shown as a red dashed line on the Live Monitoring histogram when auto-exposure is active.
-
----
-
-## Settings Reference
+These settings are in the **Auto Exposure** card on the [Capture Settings](Capture-Settings) tab.
 
 | Setting | Range | Default | Description |
 |---------|-------|---------|-------------|
-| Enable Auto Exposure | Toggle | Off | Activates the auto-exposure system. |
-| Target Brightness | 20–200 | 100 | Target pixel brightness (8-bit scale, 0–255). 100 is roughly middle grey. |
-| Max Exposure | 0.1–3600 s | 30 s | Upper limit for exposure duration. The algorithm will not exceed this value. |
+| Enable Auto Exposure | Toggle | On | Turns Auto Exposure on or off. |
+| Target Brightness | 20–200 | 100 | Target brightness on a 0–255 scale. The slider hint reads "20=dark, 200=bright". |
+| Max Exposure | 0.1–3600 s | 30 s | Longest exposure Auto Exposure may use. |
 
-### Advanced (internal defaults, not exposed in UI)
+Target Brightness and Max Exposure are saved per camera. The **Exposure** value in the Exposure Settings card is where calibration starts.
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| Brightness algorithm | Percentile (75th) | Method used to measure frame brightness. |
-| Clipping threshold | 245 | Pixel value above which a pixel is considered clipped. |
-| Scene change threshold | 20% | Brightness change that triggers scene change handling. |
-| Max calibration attempts | 15 | Maximum iterations in the calibration loop. |
+---
+
+## How Brightness Is Measured
+
+Brightness is the **75th percentile** of the frame's pixel values: the level that three-quarters of pixels are at or below. On a star field that is mostly dark sky with a few bright stars, this is steadier than a plain average, which a handful of hot pixels or bright stars can pull around.
+
+In RAW16 mode, values are scaled to the same 0–255 range before measuring, so Target Brightness means the same thing in both modes.
+
+---
+
+## Calibration When Capture Starts
+
+When capture starts with Auto Exposure on, a calibration runs before normal frames are published. The status indicator shows **Calibrating camera** while it runs.
+
+1. A test frame is taken at the current exposure and its brightness measured.
+2. If brightness is within **±20%** of the target, calibration is done.
+3. Otherwise a new exposure is calculated and the next test frame is taken.
+
+Calibration takes at most **15** test frames. If it hasn't converged by then, capture continues with the last exposure and per-frame adjustment takes over.
+
+**Choosing the next exposure:**
+
+- Once calibration has test frames on both sides of the target (one too dark, one too bright), it interpolates between them to estimate the exposure that hits the target.
+- Until then, it scales the exposure in proportion to how far off the frame is, capped per step so it can't overshoot badly. A very dark frame can raise exposure by up to 5x in one step; a very bright one can cut it by up to half.
+- If brightness barely moves between test frames (for example, the scene is too dark to register), steps get bigger: 2.5x after two stalled frames, 4x after three.
+
+**Reaching Max Exposure:** if the target needs more exposure than **Max Exposure** allows, calibration stops at Max Exposure and accepts a darker image. There is one exception: if the frames are completely black (a closed roof, or a lens cap), it settles on **5 s** instead (or Max Exposure, if that's shorter). This avoids long, useless exposures, and the per-frame adjustment brings exposure up once the scene brightens.
+
+---
+
+## Adjustment on Every Frame
+
+After calibration, each captured frame is measured and exposure is nudged if needed:
+
+| Frame brightness | What happens |
+|------------------|--------------|
+| Within ±20% of target (80–120 at the default target of 100) | No change. |
+| Outside ±20% but within ±50% of target | Gentle step: exposure ×1.3 if too dark, ×0.7 if too bright. |
+| More than 50% away from target | Larger step in proportion to the error, up to 5x longer or down to 0.2x shorter. |
+
+Exposure never goes above **Max Exposure**, and never below 32 microseconds.
+
+### Clipping Prevention
+
+If a frame is too dark but more than 5% of its pixels are above **245** (nearly saturated — for example, the Moon or a bright light in view), exposure is **not** increased. This stops a dark sky from pushing bright areas into white-out. It doesn't force exposure down on its own; a frame that is too bright overall is handled by the normal adjustment above.
+
+### Stuck at Max Exposure
+
+If exposure is already at Max Exposure and frames are still more than 20% below target, no further exposure increase is possible. PFR Sentinel writes a warning to the [Logs](Logs) tab suggesting you lower **Target Brightness** or raise **Gain**. The warning repeats at most every 15 minutes while the condition lasts.
+
+---
+
+## Scene Changes and Recalibration
+
+Auto Exposure keeps a baseline brightness: the first frame after calibration, then slowly updated so it follows gradual changes such as dusk and dawn. A full calibration runs again when any of these happens:
+
+- Brightness more than doubles, or falls below half, of the baseline (for example, lights switched on or off, or thick cloud).
+- More than 50% of pixels are clipped.
+- The scene has brightened by 50% or more from a dark baseline while exposure is at or near Max Exposure.
+
+The frame that triggered the recalibration is discarded rather than published, so a badly exposed frame doesn't reach your outputs or timelapse.
+
+To stop repeated light changes causing constant recalibration, recalibrations are at least **60 seconds** apart and limited to **3 in any 10 minutes**. Outside those limits, the normal per-frame adjustment handles the change instead, and the log says so.
+
+---
+
+## Fixed Internal Values
+
+These values are built in and can't be changed in the app.
+
+| Parameter | Value |
+|-----------|-------|
+| Brightness measurement | 75th percentile |
+| Acceptable range | ±20% of target |
+| Calibration test frames | Up to 15 |
+| Dark-scene fallback exposure | 5 s (or Max Exposure if shorter) |
+| Clipping threshold | 245 (on a 0–255 scale) |
+| Clipping prevention trigger | More than 5% of pixels clipped |
+| Recalibration triggers | 2x brighter, 0.5x darker, or more than 50% clipped |
+| Recalibration limits | 60 s apart, at most 3 per 10 minutes |
 
 ---
 
 ## Interaction With Other Features
 
-- **Histogram indicators**: When auto-exposure is active, the Live Monitoring histogram shows the target brightness (yellow dashed line) and clipping threshold (red dashed line).
-- **Scheduled capture**: Auto-exposure calibration runs each time capture starts or resumes after a scheduled pause.
-- **RAW16 mode**: Brightness measurement accounts for the wider bit depth by scaling to 8-bit before comparison.
-- **Timelapse**: Exposure changes between frames are visible in timelapse playback as gradual brightness shifts. The step-limiting prevents jarring jumps.
+- **Live Monitoring histogram** — while Auto Exposure is on, the histogram shows a yellow dashed **Target** line at your target brightness and a red dashed **Clip** line at 245. See [Live Monitoring](Live-Monitoring).
+- **Changing settings while capturing** — new Target Brightness and Max Exposure values apply from the next frame without restarting capture or recalibrating. If you lower Max Exposure below the exposure currently in use, the very next frame uses the new limit.
+- **Scheduled Capture** — calibration runs when you start capture. When **Only within time window** mode reconnects the camera at the start of a window, no calibration runs. The camera resumes at the exposure it was using when capture paused, which may be hours out of date. The baseline resets to the first new frame, and the per-frame adjustment (up to 5x per step) pulls exposure back to the target over the next few frames. A later sudden change in the scene still triggers a full recalibration. See [Capture Settings](Capture-Settings).
+- **Timelapse** — exposure changes show up in the video as gradual brightness shifts. Frames discarded during a recalibration never reach the video. See [Timelapse](Timelapse).
+- **Image processing** — Auto Exposure controls how much light the sensor collects; [Auto Stretch](Auto-Stretch) then controls how bright the processed image looks. If saved images look wrong but the raw exposure is fine, adjust the stretch rather than the target.
 
 ---
 
 ## Tips
 
-- A **Target Brightness** of 100 works well for most all-sky cameras. Lower values (50–80) are better for preserving star colour and avoiding sky glow washout.
-- Set **Max Exposure** based on your image cadence requirements. For a 5-second capture interval, a max exposure of 4 seconds leaves time for readout and processing.
-- If calibration consistently hits the max exposure limit without reaching target brightness, either increase the limit, increase gain, or accept a darker image.
-- Auto-exposure works best with consistent framing. Dome rotations or large obstructions entering the field of view will trigger scene change adjustments.
+- The default **Target Brightness** is 100. Lower values keep star colour and limit sky-glow washout.
+- **Interval** is the wait after each frame finishes, not a fixed cadence. A long exposure doesn't have to fit inside the interval, but the time between frames will be roughly the exposure, plus readout, plus the interval. Image processing runs separately and doesn't add to it.
+- If the log keeps warning that exposure is pinned at max, the sky is simply too dark for the target at your current gain. Raise **Gain**, allow a longer **Max Exposure**, or accept a lower **Target Brightness**.
+- If exposure keeps jumping at the same time every night, check for lights or reflections entering the frame. Sudden changes trigger recalibration.

@@ -2,16 +2,26 @@
 
 - [Home](Home)
 
-### Tabs
+### Monitor
 
 - [Live Monitoring](Live-Monitoring)
+- [Meteor Tracker](Meteor-Detection)
+
+### Image
+
 - [Capture Settings](Capture-Settings)
-- [Output Settings](Output-Settings)
 - [Image Processing](Image-Processing)
 - [Overlay Settings](Overlay-Settings)
 - [All-Sky Overlay](All-Sky-Overlay)
+
+### Publish
+
+- [Output Settings](Output-Settings)
 - [Timelapse](Timelapse)
-- [Meteor Detection](Meteor-Detection)
+- [Image Library](Image-Library)
+
+### App
+
 - [Logs](Logs)
 - [Settings](Settings)
 
@@ -22,7 +32,18 @@
 - [Output Filenames](Output-Filenames)
 - [Overlay Tokens](Overlay-Tokens)
 - [ML Models](ML-Models)
-- [YouTube Uploads](YouTube-Uploads)
-- [Discord Integration](Discord-Integration)
-- [Web Server API](Web-Server)
 - [Weather Setup](Weather-Setup)
+
+### Integrations
+
+- [NINA Integration](NINA-Integration)
+- [Capture Control API](Capture-Control-API)
+- [Web Server API](Web-Server)
+- [Discord Integration](Discord-Integration)
+- [Hermes Notifications](Hermes-Notifications)
+- [YouTube Uploads](YouTube-Uploads)
+
+### Help
+
+- [Diagnostics Export](Diagnostics-Export)
+- [Report a bug](https://github.com/englishfox90/PFRSentinel/issues/new/choose)

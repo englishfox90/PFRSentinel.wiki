@@ -1,8 +1,8 @@
 # YouTube Uploads
 
-PFR Sentinel can upload your completed [Timelapse](Timelapse) videos straight to YouTube. Once it's set up, you can send the latest timelapse to your channel with a single click.
+PFR Sentinel can upload your finished [Timelapse](Timelapse) videos straight to YouTube. Once it's set up, each timelapse is uploaded automatically when it finishes. You can also send the latest one at any time with a single click.
 
-This feature is Windows-only, like PFR Sentinel itself. The YouTube controls live in the **YouTube Uploads** section of the [Timelapse](Timelapse) tab.
+The YouTube controls are in the **YouTube Uploads** card on the [Timelapse](Timelapse) tab. The card starts collapsed, so click its header to open it.
 
 ---
 
@@ -83,7 +83,7 @@ Google offers two modes, and the choice affects how often you'll have to re-auth
 
 | Mode | What to expect |
 |------|----------------|
-| **Testing** | Easiest to set up for a first upload. **But Google expires test-user authorisations 7 days after you consent.** Unattended uploads will start failing with an "authorization expired" message until you re-authenticate in PFR Sentinel. |
+| **Testing** | Easiest to set up for a first upload. **But Google's policy for Testing mode expires test-user authorisations 7 days after you consent.** After that, PFR Sentinel can no longer sign in and the card shows **YouTube authorization expired. Re-authenticate from the YouTube card.** until you re-authenticate. |
 | **In production** | Avoids the 7-day expiry. However, the upload permission is "sensitive", so Google may ask you to verify the app before it looks fully trusted. |
 
 Unverified apps can also show a warning screen during sign-in, may hit lower user caps, and may effectively limit uploads to `Private`. If you want hands-off, week-after-week uploads, plan to move the app to **In production**. For a quick trial, **Testing** is fine — just expect to re-authenticate weekly.
@@ -111,32 +111,71 @@ This produces the JSON file that links PFR Sentinel to your Cloud project.
 
 ## Step 5: Connect PFR Sentinel
 
+The top of the card always shows the next step, from **Step 0: Turn on uploads** to **Step 3: Upload a private test video**. **Show setup steps** opens a short version of these instructions inside the app.
+
 1. Open PFR Sentinel.
 2. Open the [Timelapse](Timelapse) page.
-3. Find the **YouTube Uploads** section and click its header to expand it.
+3. Find the **YouTube Uploads** card and click its header to expand it.
 4. Turn on **Enable YouTube uploads**.
 5. Click **Browse** next to **OAuth JSON**.
 6. Select the desktop-client JSON file you downloaded in Step 4.
-7. Leave privacy set to **Private** for the first test.
-8. Click **Authenticate**.
+7. Click **Show advanced settings** and check that **Privacy** is **Private** (the default) for the first test.
+8. Click **Authenticate**. The button only becomes available once uploads are enabled and a JSON file is selected.
 9. A browser window opens. Sign in with your dedicated upload account.
-10. You will likely see a **"Google hasn't verified this app"** warning screen. This is expected for a personal app that hasn't been through Google's verification — it does not mean anything is wrong. Click **Advanced** (or **Continue**) rather than **Back to safety**, then continue to the app to proceed.
+10. You'll probably see a **"Google hasn't verified this app"** warning. That's expected for a personal app that hasn't been through Google's verification, and it doesn't mean anything is wrong. Click **Advanced** (or **Continue**) rather than **Back to safety**, then continue to the app.
 11. Accept the YouTube upload permission.
-12. Return to PFR Sentinel and confirm the section shows that authentication completed.
+12. Return to PFR Sentinel. The card should say **YouTube authentication complete.**, and the button now reads **Re-authenticate**.
 
-> Authentication only happens when **you** click **Authenticate**. PFR Sentinel will never open a browser or ask for Google approval on its own during an automatic timelapse — if no token exists, it simply skips the upload.
+> Authentication only happens when **you** click **Authenticate** or **Re-authenticate**. PFR Sentinel never opens a browser or asks Google for approval on its own. If an automatic upload finds that you aren't signed in, it skips the upload and the card shows **Authenticate YouTube before uploading.**
 
 ---
 
 ## Step 6: Test A Private Upload
 
 1. Make sure at least one completed timelapse `.mp4` exists.
-2. In the **YouTube Uploads** section, click **Upload latest video**.
-3. Wait for the status text to show the result. On success, it shows a clickable link to the uploaded video.
+2. In the **YouTube Uploads** card, click **Upload latest video**. The button only becomes available once you're signed in.
+3. Wait for the status text to show the result. On success, it shows **YouTube upload complete.** with a clickable link to the video.
 4. Open **YouTube Studio** for the upload account.
 5. Confirm the video is there and set to **Private**.
 
-Once that works, decide whether `Unlisted` or `Public` is right for your channel. If Google keeps forcing uploads to `Private`, that's an account/app-verification issue on Google's side — publish and verify the OAuth app before assuming PFR Sentinel is broken.
+Once that works, decide whether `Unlisted` or `Public` is right for your channel. If Google keeps forcing uploads to `Private`, that's an account or app-verification issue on Google's side. Publish and verify the OAuth app before assuming PFR Sentinel is broken.
+
+---
+
+## Automatic Uploads
+
+While **Enable YouTube uploads** is on and you're signed in, every timelapse is queued for upload as soon as it finishes. You don't need to click anything.
+
+- **Upload latest video** uploads the newest finished `.mp4` in your timelapse folder. It skips a recording that's still in progress.
+- Each video is uploaded only once. Clicking **Upload latest video** again for a video that's already on YouTube shows **This timelapse is already uploaded.**
+- Uploads go out one at a time, in the background. Up to five can wait in the queue.
+- If you close PFR Sentinel while an upload is running, it finishes the uploads already queued before it fully exits.
+- A failed upload is not retried automatically. Once the problem has passed, click **Upload latest video** to send it.
+
+---
+
+## Advanced Settings
+
+Click **Show advanced settings** in the card to change how videos appear on YouTube.
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Privacy** | Private | **Private**, **Unlisted** or **Public**. Private is safest for first tests and for unverified apps. |
+| **Title** | `PFR Sentinel Timelapse {date}` | Video title. Supports the placeholders below. |
+| **Description** | `All-sky timelapse recorded by PFR Sentinel.` | Video description. Supports the same placeholders. |
+| **Tags** | `astronomy, allsky, timelapse` | Comma-separated tags. Duplicates are removed, ignoring upper and lower case. |
+
+| Placeholder | Replaced with |
+|-------------|---------------|
+| `{date}` | The date the upload was queued (`YYYY-MM-DD`). |
+| `{filename}` | The video's file name. |
+| `{frame_count}` | Number of frames in the timelapse. |
+| `{duration}` | Length of the recording session (`HH:MM:SS`). |
+| `{size_mb}` | File size in MB. |
+
+Any other text in braces is left as written. If the braces don't balance (for example, a `{` with no closing `}`), no placeholders in that field are replaced and the whole text is used as typed. For videos sent with **Upload latest video**, PFR Sentinel doesn't know the frame count or session length, so `{frame_count}` becomes `0` and `{duration}` becomes `00:00:00`. Avoid those two placeholders if you upload by hand.
+
+Videos are uploaded in YouTube's **People & Blogs** category.
 
 ---
 
@@ -155,16 +194,22 @@ These are kept separate from your main configuration, and they're written carefu
 
 ## Troubleshooting
 
-Upload and sign-in problems are written to the log with a short reason. Check the in-app [Logs](Logs) page, or `%APPDATA%\PFRSentinel\logs\watchdog.log`, for a line like `YouTube upload failed ...` or `YouTube authentication failed ...`.
+Upload and sign-in problems are written to the log with a short reason. Check the in-app [Logs](Logs) page, or `%LOCALAPPDATA%\PFRSentinel\logs\sentinel.log`, for a line like `YouTube upload failed ...` or `YouTube authentication failed ...`. In version 3.7.6 and earlier, the log file is `%APPDATA%\PFRSentinel\logs\sentinel.log`.
 
 | Message | What to do |
 |---------|------------|
+| **Enable YouTube uploads first.** | Turn on **Enable YouTube uploads**. |
 | **OAuth client JSON was not found.** | Select the downloaded desktop-client JSON again. Make sure it's the *Desktop app* file, not a service-account file. |
 | **Authenticate YouTube before uploading.** | Click **Authenticate** and approve access in the browser. |
-| Sign-in fails with **"access denied"** or **"app is being tested"**. | Your account isn't on the test-user list. Go back to Step 3 and add that exact email address under **Test users**, then try **Authenticate** again. |
-| **YouTube authorization expired.** | Click **Authenticate** again. This is expected every 7 days while the Cloud project is still in **Testing** mode (see Step 3). |
+| **Could not load YouTube authorization. Re-authenticate from the YouTube card.** | The saved sign-in couldn't be read. Click **Re-authenticate**. |
+| **This timelapse is already uploaded.** | That video is already on YouTube. Nothing more to do. |
+| **This timelapse upload is already in progress.** | Wait for the current upload to finish. If PFR Sentinel closed unexpectedly during that upload, the same video can be retried after 6 hours. |
+| **YouTube upload queue is full.** | Five uploads are already waiting. Try again once some have finished. |
+| **YouTube upload hit a temporary service or quota limit.** | YouTube was busy or your daily quota ran out. Try again later with **Upload latest video**. |
+| The card shows **YouTube authentication failed.** and the browser says access was denied or the app is being tested. | Your account isn't on the test-user list. Go back to Step 3 and add that exact email address under **Test users**, then try **Authenticate** again. |
+| **YouTube authorization expired. Re-authenticate from the YouTube card.** | Click **Re-authenticate**. Google's Testing-mode policy causes this every 7 days while the Cloud project is still in **Testing** mode (see Step 3). |
 | **YouTube rejected the upload...** | Check that the signed-in account owns or manages the channel, that the channel is allowed to upload, and that the project still has quota. |
-| **YouTube Data API v3 has not been used...** | The YouTube Data API isn't enabled for your project. Complete Step 2 for that exact project, wait a few minutes, then retry. |
+| The log shows **YouTube Data API v3 has not been used...** | The YouTube Data API isn't enabled for your project. Complete Step 2 for that exact project, wait a few minutes, then retry. |
 | **No completed timelapse video was found.** | Record and finish a timelapse first. PFR Sentinel ignores the file that's still being written, so a recording in progress won't be uploaded. |
 | Uploads stop after about a week. | Your app is in **Testing** mode. Move it to **In production** (and complete any verification), or re-authenticate each week. |
 
@@ -172,7 +217,7 @@ Upload and sign-in problems are written to the log with a short reason. Check th
 
 ## Quota Notes
 
-YouTube limits how much each Google Cloud project can do per day — by default, 10,000 "units", and every request costs at least one unit even if it fails. Uploads are the expensive part, so PFR Sentinel uses resumable uploads and bounded retries to make the most of your quota. For a typical one-timelapse-per-night setup, you won't get anywhere near the limit.
+YouTube limits how much each Google Cloud project can do per day — by default, 10,000 "units", and every request costs at least one unit even if it fails. Uploads are the expensive part, so PFR Sentinel uses resumable uploads to make the most of your quota. A failed upload isn't retried automatically, so a failure doesn't keep spending quota. For a typical one-timelapse-per-night setup, you won't get anywhere near the limit.
 
 > Google's quota reference: [developers.google.com/youtube/v3/determine_quota_cost](https://developers.google.com/youtube/v3/determine_quota_cost)
 
